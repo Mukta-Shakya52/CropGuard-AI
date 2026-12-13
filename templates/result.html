@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result | CropGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🌱 <span>CropGuard AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/">Detect Disease</a>
+            <a href="/">How It Works</a>
+            <a href="/">About</a>
+        </div>
+
+        <a href="/" class="detect-btn">Detect Again</a>
+
+    </nav>
+
+
+    <main class="result-page">
+
+        <div class="section-heading">
+
+            <p class="hero-label">AI ANALYSIS COMPLETE</p>
+
+            <h1>Your Crop Health Result</h1>
+
+            <p>
+                Here's what our AI model detected from your uploaded leaf image.
+            </p>
+
+        </div>
+        <div class="uploaded-image-container">
+    <h3>Analyzed Leaf Image</h3>
+    <img src="{{ url_for('uploaded_file', filename=image_filename) }}"
+        alt="Uploaded crop leaf"
+        class="uploaded-leaf-image"
+    >
+</div>
+
+        <div class="result-card">
+
+            <div class="result-header">
+
+                <div>
+                    <p class="result-label">DETECTED DISEASE</p>
+
+                    <h2>{{ disease }}</h2>
+                    {% if confidence_warning %}
+                    <p class="confidence-warning">
+                        ⚠️ {{ confidence_warning }}
+                    </p>
+                    {% endif %}
+
+                    <p class="confidence-text">
+                        Confidence: <strong>{{ "%.2f"|format(confidence * 100) }}%</strong>
+                    </p>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" data-confidence="{{ confidence * 100 }}"> </div>
+                    </div>
+                    <p class="confidence-note">
+                        Note: This percentage represents the model's confidence in its prediction, not a guarantee that the diagnosis is correct.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="result-details">
+
+                <div class="info-card">
+                    <h3>🩺 Symptoms</h3>
+                    <p>{{ symptoms }}</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🔍 Causes</h3>
+                    <p>{{ causes }}</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🛡️ Prevention</h3>
+                    <p>{{ prevention }}</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🌱 Fertilizer Advice</h3>
+                    <p>{{ fertilizer_advice }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-actions">
+
+            <a href="/" class="hero-button">
+                Analyze Another Image
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <div class="logo">
+                    🌱 <span>CropGuard AI</span>
+                </div>
+
+                <p>
+                    AI-powered crop disease detection and
+                    agricultural guidance.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 CropGuard AI. Built with AI & Agriculture in mind.</p>
+        </div>
+
+    </footer>
+    <script src="{{ url_for('static', filename='js/result.js') }}"></script>
+
+</body>
+
+</html>
